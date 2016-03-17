@@ -46,6 +46,8 @@ NOTE: Right now there is something wrong with the oniguruma package download.
 9. At this point you should be able to follow the instructions listed in https://github.com/limetext/lime/wiki/Building#get-the-backend
 
 # Fixing build problems
+There are several problems that crop up when running this, and the solutions below should get you up and running. They should be fixed permanently in their relevant packages. This is something great for you to do.
+
 #### When installing the backend, if you get this:
 ```
 # github.com/limetext/gopy/lib
@@ -69,3 +71,22 @@ I'm not sure why there are multiple symbols popping up everywhere, but the fix i
 go build -v -i -ldflags "-extldflags '-Wl,--allow-multiple-definition'"
 ```
 So with lime-qml you would `cd $GOPATH/src/github.com/limetext/lime-qml/main` and then run that command.
+
+
+#### PYTHONHOME
+When running lime-qml with `./main.exe` you might get this:
+```
+Could not find platform independent libraries <prefix>
+Could not find platform dependent libraries <exec_prefix>
+Consider setting $PYTHONHOME to <prefix>[:<exec_prefix>]
+Fatal Python error: Py_Initialize: unable to load the file system codec
+ImportError: No module named 'encodings'
+
+Current thread 0x00000ebc (most recent call first):
+
+This application has requested the Runtime to terminate it in an unusual way.
+Please contact the application's support team for more information.
+```
+There is something wrong with Msys2's python configuration, it doesn't have its prefix set right. This is probably just a configure flag in the PKGBUILD file, but I haven't looked into it yet.
+
+As the error message suggests, a simple fix is to run with PYTHONHOME set: `PYTHONHOME=/mingw32 ./main.exe`
