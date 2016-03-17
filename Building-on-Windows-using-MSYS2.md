@@ -44,3 +44,23 @@ NOTE: Right now there is something wrong with the oniguruma package download.
 8. You should now be able to run `go version` and get `go version go1.5.3 windows/386`. If you do not see this, something went wrong.
 
 9. At this point you should be able to follow the instructions listed in https://github.com/limetext/lime/wiki/Building#get-the-backend
+
+# Fixing build problems
+#### When installing the backend, if you get this:
+```
+# github.com/limetext/gopy/lib
+src\github.com\limetext\gopy\lib\utils.c: In function 'cinit':
+src\github.com\limetext\gopy\lib\utils.c:503:11: error: 'sigaltstack' undeclared (first use in this function)
+     stub(&sigaltstack);
+           ^
+src\github.com\limetext\gopy\lib\utils.c:503:11: note: each undeclared identifier is reported only once for each function it appears in
+src\github.com\limetext\gopy\lib\utils.c:504:11: error: 'signal' undeclared (first use in this function)
+     stub(&signal);
+           ^
+src\github.com\limetext\gopy\lib\utils.c:505:11: error: 'sigaction' undeclared (first use in this function)
+     stub(&sigaction);
+           ^
+```
+Open up ~/gopath/src/github.com/limetext/gopy/lib/utils.c and down at the bottom, comment out the three stub lines it is complaining about. Run the install command again and it should work.
+
+
