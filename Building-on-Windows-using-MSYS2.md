@@ -1,4 +1,4 @@
-1. Download and install MSYS2 following the instructions here: http://msys2.github.io/ You MUST update MSYS2 following the instructions on that web page. At the time of this writing, this involves running 'update-core' closing the window, and then running 'pacman -Su'
+1. Download and install MSYS2 following the instructions here: http://msys2.github.io/ You MUST update MSYS2 following the instructions on that web page. At the time of this writing, this involves running `update-core` closing the window, and then running `pacman -Su`
 
 2. Open a mingw32 shell. This can be done with either the start menu entry named "MinGW-w64 Win32 Shell", or the mingw32_shell.bat file wherever you installed MSYS2.
 
