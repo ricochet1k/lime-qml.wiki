@@ -1,0 +1,46 @@
+1. Download and install MSYS2 following the instructions here: http://msys2.github.io/ You MUST update MSYS2 following the instructions on that web page. At the time of this writing, this involves running 'update-core' closing the window, and then running 'pacman -Su'
+
+2. Open a mingw32 shell. This can be done with either the start menu entry named "MinGW-w64 Win32 Shell", or the mingw32_shell.bat file wherever you installed MSYS2.
+
+3. You should see a shell looking something like this:
+
+    ```
+    IEUser@IE9Win7 MINGW32 ~
+    $
+    ```
+
+4. Install necessary packages. This uses some fun bash magic: `prefix-{a,b,c}-suffix` turns into `prefix-a-suffix prefix-b-suffix prefix-c-suffix`
+NOTE: Qt5 is **huge**. Running this command might take a few minutes and approximately 4 GB.
+NOTE: Right now there is something wrong with the oniguruma package download.
+    ```
+    pacman -Sy --noconfirm  git unzip wget mingw-w64-i686-{gcc,python3,oniguruma,pkg-config,qt5}
+    ```
+
+5. Download Go 1.5.3. Go 1.6 does not yet work with go-qml, and the build that comes with MSYS2 is broken. So lets just download it manually!
+
+    ```
+    wget https://storage.googleapis.com/golang/go1.5.3.windows-386.zip
+    unzip -xq go1.5.3.windows-386.zip
+    cp -r go gobootstrap
+    mkdir gopath
+    ```
+
+6. Put these lines at the end of `~/.bash_profile`. You can run `cygpath -aw ~/.bash_profile` to get the full windows path of this file to use in your favorite text editor, or use `vim` if you are cool.
+
+    ```
+    export GO_BOOTSTRAP=$HOME/gobootstrap
+    export GOROOT=$HOME/go
+    export GOPATH=$HOME/gopath
+    
+    export PATH="$GOPATH/bin:$GOROOT/bin:$PATH"
+    ```
+
+7. Run this command to load the new environment variables. Alternatively, you could close and reopen the mingw32 shell.
+
+    ```
+    source ~/.bash_profile
+    ```
+
+8. You should now be able to run `go version` and get `go version go1.5.3 windows/386`. If you do not see this, something went wrong.
+
+9. At this point you should be able to follow the instructions listed in https://github.com/limetext/lime/wiki/Building#get-the-backend
