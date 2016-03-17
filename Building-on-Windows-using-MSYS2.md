@@ -63,4 +63,9 @@ src\github.com\limetext\gopy\lib\utils.c:505:11: error: 'sigaction' undeclared (
 ```
 Open up ~/gopath/src/github.com/limetext/gopy/lib/utils.c and down at the bottom, comment out the three stub lines it is complaining about. Run the install command again and it should work.
 
-
+#### Multiple definition of 'some symbol'
+I'm not sure why there are multiple symbols popping up everywhere, but the fix is to build the relevant package like this:
+```
+go build -v -i -ldflags "-extldflags '-Wl,--allow-multiple-definition'"
+```
+So with lime-qml you would `cd $GOPATH/src/github.com/limetext/lime-qml/main` and then run that command.
