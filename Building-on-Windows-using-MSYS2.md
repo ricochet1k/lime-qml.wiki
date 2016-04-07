@@ -9,8 +9,8 @@
     $
     ```
 
-4. Install necessary packages. This uses some fun bash magic: `prefix-{a,b,c}-suffix` turns into `prefix-a-suffix prefix-b-suffix prefix-c-suffix`
-NOTE: Qt5 is **huge**. Running this command might take a few minutes and approximately 4 GB.
+4. Install necessary packages. This uses some fun bash magic: `prefix-{a,b,c}-suffix` turns into `prefix-a-suffix prefix-b-suffix prefix-c-suffix`  
+NOTE: Qt5 is **huge**. Running this command might take a few minutes and approximately 4 GB.  
 NOTE: Right now there is something wrong with the oniguruma package download.
     ```
     pacman -Sy --noconfirm  git unzip wget mingw-w64-i686-{gcc,python3,oniguruma,pkg-config,qt5}
